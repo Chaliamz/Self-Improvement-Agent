@@ -1,5 +1,5 @@
 {
-  "fingerprint": "7ea4ad9d9106b31a",
+  "fingerprint": "8e9082ead3ed45ad",
   "schema_version": 1,
   "tool_version": "1.0.0",
   "phase": {
@@ -11160,7 +11160,7 @@
       "risk": {
         "account_equity": null,
         "risk_amount": null,
-        "risk_pct": null,
+        "risk_pct": 1.0,
         "leverage": 15,
         "margin_mode": "isolated",
         "size": null,
@@ -11187,7 +11187,7 @@
       },
       "journal": {
         "before": "Reconstructed from the trader's account on 2026-11-24 (after the outcome, so not hindsight-proof).\n\"This one was a bit different approach to execute. We witnessed a massive selling pressure and no level was\nrespected.\" Charts (2) + (3): the red line key level supported and resisted later on. \"Our huge green demand level\nfailed and sweeped everything there. There wasnt any CH so we were expecting to take risks on that level, flipping\nfrom resistance to support and go for long. Why? Price didn't make any correction and move was parabolic, so a bounce\nis likely to happen.\" Chart (1): \"PA flipped that level so we took that retest to focus on latest supply (red box)\".\nInvalidation 1.5%, 15x; RR 5.06.\n",
-        "during": "Nov 22 05:00: the long at the retest of the red line (59,270). About 07:00 a wick to about 58,754, below the line and\nabove the stop (0.58R against); then a climb to about 62,100 (Nov 23 05:00) and the Nov 23 16:00 spike to about\n64,564 through the 63,794 target. Price was back at about 61,233 at the screenshot (Nov 24 00:12).\n",
+        "during": "Nov 22 05:00: the long at the retest of the red line (59,270). About 07:00 a wick to about 58,754, below the line and\nabove the stop (0.58R against); then a climb to about 62,100 (Nov 23 05:00) and the Nov 23 16:00 spike to about\n64,564 through the 63,794 target. Price was back at about 61,233 at the screenshot (Nov 24 00:12).\nRisk (asked 2026-11-24): \"Risk was 1% as usual\" (trader, 2026-11-29).\n",
         "after": "Trader: \"I placed my SL a bit above than expected. Practically SL had to be below Green box.\" \"Result: WIN.\" \"Setup A\nbecause we had few confluences, we had only support/resistance level and sweep which worked very well, however we\ndidn't have any CH so trade was risky enough.\"\n"
       },
       "evidence": {
@@ -11241,9 +11241,7 @@
         "strategy_change": "no",
         "evidence_strength": "low"
       },
-      "open_questions": [
-        "Risk: not stated this time. Was it 1% as usual?"
-      ],
+      "open_questions": [],
       "derived": {
         "r": 5.058705132505854,
         "r_source": "price-based from exits (gross of fees)",
@@ -11268,10 +11266,13 @@
           "max_leverage_safe": 20.0,
           "binds": "ceiling",
           "liq_binds": false,
+          "notional_pct": 66.27529911662732,
+          "effective_leverage": 0.6627529911662733,
           "margin_loss_pct": 22.632866542939166,
           "above_ceiling": false,
           "margin_loss_breach": false,
           "margin_loss_below_aim": true,
+          "margin_pct": 4.418353274441822,
           "liq_mode_assumed": false,
           "liq_isolated": 55596.6499162479,
           "liq_distance_pct": 6.197654941373543,
@@ -11286,7 +11287,7 @@
         "rule_checks": {
           "top_down": true,
           "setup_valid": true,
-          "risk_pct": null,
+          "risk_pct": true,
           "leverage": true,
           "min_rr": true,
           "stop": null
@@ -13097,53 +13098,29 @@
             "T-0017",
             "T-0014",
             "T-0019",
-            "T-0018"
+            "T-0018",
+            "T-0020"
           ],
           "summary": {
-            "n": 13,
-            "wins": 8,
+            "n": 14,
+            "wins": 9,
             "losses": 5,
             "breakevens": 0,
-            "win_rate": 0.6153846153846154,
-            "avg_win": 4.572146384264714,
+            "win_rate": 0.6428571428571429,
+            "avg_win": 4.626208467402618,
             "avg_loss": -1.0,
-            "payoff": 4.572146384264714,
-            "expectancy": 2.4290131595475164,
-            "median": 3.1055311424239025,
-            "total": 31.577171074117715,
-            "profit_factor": 7.315434214823543,
+            "payoff": 4.626208467402618,
+            "expectancy": 2.616848300473112,
+            "median": 3.257443933785053,
+            "total": 36.63587620662357,
+            "profit_factor": 8.327175241324714,
             "max_win_streak": 5,
             "max_loss_streak": 1,
             "max_drawdown": 1.0,
             "ci": [
-              0.8129534869515097,
-              4.083720781774553
+              1.0377708893445097,
+              4.139667208990261
             ],
-            "evidence": "LOW"
-          }
-        },
-        {
-          "label": "(unknown)",
-          "ids": [
-            "T-0020"
-          ],
-          "summary": {
-            "n": 1,
-            "wins": 1,
-            "losses": 0,
-            "breakevens": 0,
-            "win_rate": 1.0,
-            "avg_win": 5.058705132505854,
-            "avg_loss": null,
-            "payoff": null,
-            "expectancy": 5.058705132505854,
-            "median": 5.058705132505854,
-            "total": 5.058705132505854,
-            "profit_factor": null,
-            "max_win_streak": 1,
-            "max_loss_streak": 0,
-            "max_drawdown": 0.0,
-            "ci": null,
             "evidence": "LOW"
           }
         }
@@ -14129,9 +14106,9 @@
           "unknown": 0
         },
         "risk_pct": {
-          "kept": 13,
+          "kept": 14,
           "broken": 0,
-          "unknown": 1
+          "unknown": 0
         },
         "leverage": {
           "kept": 12,
@@ -16011,18 +15988,11 @@
   "gaps": {
     "unmeasurable": [],
     "unreviewed": [],
-    "trade_questions": [
-      {
-        "id": "T-0020",
-        "questions": [
-          "Risk: not stated this time. Was it 1% as usual?"
-        ]
-      }
-    ]
+    "trade_questions": []
   },
   "build": {
-    "fingerprint": "7ea4ad9d9106b31a",
-    "generated_at": "2026-11-23T22:28:50+00:00",
+    "fingerprint": "8e9082ead3ed45ad",
+    "generated_at": "2026-11-29T19:09:36+00:00",
     "validation": [
       {
         "level": "INFO",

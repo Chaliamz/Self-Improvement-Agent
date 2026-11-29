@@ -44,7 +44,7 @@ plan:
 risk:
   account_equity: null
   risk_amount: null
-  risk_pct: null              # not stated this time (asked)
+  risk_pct: 1.0               # trader (2026-11-29): "Risk was 1% as usual"
   leverage: 15                # trader: "Leverage: 15X - Invalidation: 1,5%"; tj: 1.509% stop, 22.6% of the margin at the stop
   margin_mode: isolated       # the trader's standing rule
   size: null
@@ -78,6 +78,7 @@ journal:
     Nov 22 05:00: the long at the retest of the red line (59,270). About 07:00 a wick to about 58,754, below the line and
     above the stop (0.58R against); then a climb to about 62,100 (Nov 23 05:00) and the Nov 23 16:00 spike to about
     64,564 through the 63,794 target. Price was back at about 61,233 at the screenshot (Nov 24 00:12).
+    Risk (asked 2026-11-24): "Risk was 1% as usual" (trader, 2026-11-29).
   after: |
     Trader: "I placed my SL a bit above than expected. Practically SL had to be below Green box." "Result: WIN." "Setup A
     because we had few confluences, we had only support/resistance level and sweep which worked very well, however we
@@ -106,7 +107,7 @@ review:
     setup: 3                  # a flipped key level and a sweep; no CH, few confluences (the trader's A, "risky enough")
     context: 3                # after a parabolic drop with no correction; a failed demand
     execution: 4              # the retest taken at the level as planned
-    risk: 3                   # 15x = 22.6% of the margin; the stop inside the zone, against the trader's own rule; risk % not stated
+    risk: 3                   # 15x = 22.6% of the margin; the stop inside the zone, against the trader's own rule; risk 1%
     management: 5             # held through the wick below the line to the planned target
   trader_grade: "A"           # trader: "Setup A because we had few confluences, we had only support/resistance level and sweep which worked very well, however we didn't have any CH so trade was risky enough"
   setup_validity: valid       # key-level-sr's reclaim_retest_accept; no CH required there
@@ -123,5 +124,4 @@ review:
   strategy_change: "no"
   evidence_strength: low
 
-open_questions:
-  - "Risk: not stated this time. Was it 1% as usual?"
+open_questions: []
