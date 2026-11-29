@@ -22,7 +22,7 @@ regime: [high_volatility]     # chart reading: "a massive selling pressure" (tra
 
 strategy:
   id: key-level-sr
-  version: "1.7"              # recorded at v1.6; retagged by CHG-007 (clarification)
+  version: "1.8"              # recorded at v1.6; retagged by CHG-007 and CHG-008
   experiment: null
   variant: null
 
@@ -87,7 +87,7 @@ journal:
 evidence:
   observed:
     - "Hyperliquid BTCUSDC perpetual ('Bitcoin Perpetual Contract'), 1h (Nov 15-25), 4h (Nov 14-27) and 4h (Jun 21-Jul 17, the level's history), chart time UTC+2, screenshots Nov 24 00:12. Position tool: entry 59,270.0, stop 58,375.7, target 63,794.0 (tj: 1.509% stop, 5.06R; the trader: 1.5% and 5.06). 1h calibrated on the axis ticks (67,000 at y 106, 56,000 at y 833: 0.0661 px per 1; the tool's labels fall within 1 px) and the date labels (about 124.8 px per day)."
-    - "Levels: a red line at 59,270.9 (the key level) and another at 66,727.5; the green demand about 57,846-61,099 (on the July 4h chart drawn from the Jul 1 low, under the red line's late-June lows); a yellow line marked 'X' at about 62,010 over the Nov 15-19 lows; the red box (latest supply) about 63,611-64,065, drawn from the Nov 19 ~15:00 high (about 64,034)."
+    - "Levels: a red line at 59,270.9 (the key level) and another at 66,727.5; the green demand about 57,846-61,099 (on the July 4h chart drawn from the Jul 1 low, under the red line's late-June lows); a yellow line marked 'X' at about 62,010 over the Nov 15-19 lows ('X means the liquidity there has been swept', trader, 2026-11-29); the red box (latest supply) about 63,611-64,065, drawn from the Nov 19 ~15:00 high (about 64,034)."
     - "The drop: from about 64,034 (Nov 19) through the yellow line and the green demand to about 57,755 (Nov 20 21:00) and about 55,380 (Nov 21 08:00); then a rally to about 60,978 (Nov 21 16:00) and the retest of the red line from above (about 59,329, Nov 22 04:48)."
     - "After the entry: a wick to about 58,754 (Nov 22 ~07:00), then about 60,358-62,098 through Nov 23 05:00, and the Nov 23 16:00 spike to about 64,564; about 61,233 at the screenshot."
     - "tj size: 15x = 22.6% of the margin at the stop; isolated liquidation about 55,597 (4.11x the stop distance). COUNTERFACTUAL: a stop below the green demand (57,800) is a 2.48% stop and 3.08R to the same target."

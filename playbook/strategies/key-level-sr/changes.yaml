@@ -109,3 +109,14 @@ changes:
     fields: [scope, required_conditions, stop_model, common_mistakes, grading]
     note: "The first day/swing trade under this strategy. T-0003 retagged \"1.7\"."
     resulting_version: "1.7"
+  - id: CHG-008
+    kind: trader_rule
+    date: 2026-11-29
+    status: adopted
+    rule_changed: true
+    statement: >-
+      Trader, 2026-11-29: "yes, the bot can take key level flips without CH" ... re-entry: "yes but only once, if we make 2/2 it can be due to opposite bias or market direction so we call it a day, however it's a risky call because it can give opportunities but risk is strictly important." ... maximum holding time: "no".
+    previous_rule: "reentry: null (never stated); profile risk.max_daily_loss_r and max_consecutive_losses_before_pause 'none' ('there's no stopping we stick to the plan', 'there's no pause', 2026-09-27)"
+    fields: [required_conditions, management]
+    note: "No recorded trade re-entered a setup: T-0003 and T-0020 retagged \"1.8\"."
+    resulting_version: "1.8"

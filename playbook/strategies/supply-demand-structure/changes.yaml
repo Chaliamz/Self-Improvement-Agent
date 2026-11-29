@@ -523,3 +523,15 @@ changes:
     fields: [open_questions]
     note: "Opens four questions on readings the agent inferred (the continuation CH, the equal-level detector, the reclaim's timeframe and timing) and the chart 'X'. Bot-behaviour questions go to playbook/automation.yaml. All supply-demand trades retagged \"1.35\"."
     resulting_version: "1.35"
+  - id: CHG-037
+    kind: trader_rule
+    date: 2026-11-29
+    status: adopted
+    rule_changed: true
+    statement: >-
+      Trader, 2026-11-29, answering the v1.35 and bot questions: re-entry, "yes but only once, if we make 2/2 it can be due to opposite bias or market direction so we call it a day, however it's a risky call because it can give opportunities but risk is strictly important." Maximum holding time:
+      "no". The continuation CH: "Yes". Equal levels: "it doesnt have to be that close". The sweep: "there is no number of candles for a sweep to occur only if it's recent". The X: "X means the liquidity there has been swept."
+    previous_rule: "reentry: null (never stated); profile risk.max_daily_loss_r and max_consecutive_losses_before_pause 'none' ('there's no stopping we stick to the plan', 'there's no pause', 2026-09-27)"
+    fields: [management, required_conditions, inducements, open_questions]
+    note: "No recorded trade re-entered a setup, so none breaks the rule: all supply-demand trades retagged \"1.36\". The equal-level answer meets T-0014's 'not equal highs' at 0.56%: asked."
+    resulting_version: "1.36"

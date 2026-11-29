@@ -14,11 +14,14 @@ account:
 risk:
   risk_per_trade_pct: 1.0             # normal risk per trade
   max_risk_per_trade_pct: 1.0         # hard ceiling; validator and `tj size` flag breaches
-  max_daily_loss_r: "none"            # trader: "there's no stopping we stick to the plan"
+  max_daily_loss_r: "none"            # trader: "there's no stopping we stick to the plan" (no R limit; see reentry for the 2/2 stop, 2026-11-29)
   max_open_risk_pct: "none"           # trader: "only 1% risk we ignore frequency" (1% per trade, no cap on open trades)
   max_consecutive_losses_before_pause: "none"   # trader: "there's no pause"
   min_rr: 2.5                         # hard floor for the best target (trader: '1:2,5RR as well')
   preferred_rr: 3.0                   # 'I prefer hunting 1:3RR minimum'
+  reentry:                            # trader, 2026-11-29
+    max_reentries_per_setup: 1
+    after_two_losses: "If the entry and its re-entry both lose (2/2), no more trades that day (scope asked)."
   max_correlated_positions: "none"    # "no, we take every valid setup, bad days will happen either way" (2026-09-28)
   fees_inside_risk: true              # 'Everything is inside them' (fees within the 1%); the bot counts them separately
   split_entries:                      # optional split limit entries, one stop and one target (trader, 2026-09-28)
@@ -136,6 +139,7 @@ terminology:
   retest: "Price returns to a broken level and tests it from the other side."
   reclaim-retest-accept: "Long sequence: level reclaimed, retested from above, and held."
   CH: "The trader's chart label for CHoCH."
+  X: "A mark on a liquidity line: 'X means the liquidity there has been swept.' (2026-11-29; T-0018, T-0020)."
   IDM: "Inducement, abbreviated: 'IDM (Inducement)'. T-0019: the first demand above the extreme demand, the first target ('our goal is our first demand level which was inducement')."
   bearish engulfing: "The candle that formed T-0019's CH: 'there was a bearish englulfing reaction at 29/10/26 03:00 and formed a Bearish CH'. Not defined by the trader; read as a candle whose body engulfs the previous one."
   ATH: "All Time High: 'we are on ATH (All Time High) levels' (T-0007, T-0017). A short there is counter-trend while the HTF is bullish: 'It's a risky decision to go against but worth when you have enough data that can potentially reward you well' (2026-10-22)."
@@ -229,6 +233,8 @@ sources:
   terminology.equal highs/lows (identification): "Trader, 2026-11-09: 'identify a wick and see next candles if they close equally or very close to the first one, then when price breaks (sweep) and reclaims, it's a form of possible reversal to continue on opposite direction.'"
   terminology.IDM: "Trader, 2026-11-14 (T-0019): 'our goal here is reaching one of 2 green boxes either IDM (Inducement) or Extreme demand down below'"
   terminology.bearish engulfing: "Trader, 2026-11-14 (T-0019): 'there was a bearish englulfing reaction at 29/10/26 03:00 and formed a Bearish CH'"
+  terminology.X: "Trader, 2026-11-29: 'X means the liquidity there has been swept.'"
+  risk.reentry: "Trader, 2026-11-29: 'yes but only once, if we make 2/2 it can be due to opposite bias or market direction so we call it a day, however it's a risky call because it can give opportunities but risk is strictly important.'"
   terminology.ATH: "Trader, 2026-10-22 (T-0017): '4H chart we are on ATH (All Time High) levels, you can see on 1D chart as well. It's a risky decision to go against but worth when you have enough data that can potentially reward you well.'"
   terminology.failed zone: "Trader, 2026-10-22 (T-0017): 'We couldnt know if price could push even lower than demand level but thats irrelevant as long as it was untested. After hitting TP it proved that demand had no power so it's a failed one.'"
   terminology.Premium Level: "Trader, 2026-10-14: 'yes exactly. since we are above 0.5 we are looking for day trading, maybe for swing as well if we see some extra confirmations but its risky. 61.8-78.6-88.6 we can focus on swings as well.'"

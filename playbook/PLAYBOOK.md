@@ -13,8 +13,8 @@ trades move it a lot. Fourteen trades cannot separate skill from luck. Nothing b
 
 | Strategy | Version | Status | Measured trades | Expectancy (95% CI) |
 |---|---|---|---:|---|
-| supply-demand-structure | 1.35 | unvalidated | 12 (T-0001, T-0004, T-0006, T-0007, T-0009, T-0010, T-0012, T-0013, T-0014, T-0017, T-0018, T-0019) | n=12: +2.39R, 95% CI [+0.67, +4.19] (LOW) |
-| key-level-sr | 1.7 | unvalidated | 2 (T-0003, T-0020) | n=2: +4.00R, no CI below n=5 (LOW). Scoped to day trading and swings: n=1 there (T-0020, +5.06R) |
+| supply-demand-structure | 1.36 | unvalidated | 12 (T-0001, T-0004, T-0006, T-0007, T-0009, T-0010, T-0012, T-0013, T-0014, T-0017, T-0018, T-0019) | n=12: +2.39R, 95% CI [+0.67, +4.19] (LOW) |
+| key-level-sr | 1.8 | unvalidated | 2 (T-0003, T-0020) | n=2: +4.00R, no CI below n=5 (LOW). Scoped to day trading and swings: n=1 there (T-0020, +5.06R) |
 
 ## Established rules
 _None. Requires the promotion gate in `config.yaml`._
@@ -112,12 +112,17 @@ _None._
   highs" (2026-10-17). The default (2026-10-19): with equal highs/lows at the trade, "wait for sweep, deviating price
   and we enter on the retest". The tolerance for "equal" is a bot parameter calibrated from the trader's $$ marks (0.2%
   apart counted, BERA; 0.56% did not, AAVE). Status: rule (stated).
+- **Re-entry once; 2/2 ends the day.** "yes but only once, if we make 2/2 it can be due to opposite bias or market
+  direction so we call it a day, however it's a risky call because it can give opportunities but risk is strictly
+  important" (2026-11-29). A setup may be entered again once after a stop-out; if both lose, no more trades that day
+  (the scope, all trading or that setup, is asked). No maximum holding time ("no"). No recorded trade re-entered a setup
+  (n=0). Status: rule (stated, trader_rule in both strategies).
 - **The HTF CH is required; without it, more confluences.** Asked whether the 4H-or-higher CH is required for every
   trade: "its most likely yes, otherwise it's more preferable to look for other confluences to be more valid. We should
   always check HTF which we did but there wasnt any CH. It was a risky move" (2026-11-08). T-0018 (no CH, the HTF demand
   and a 30m sweep and reclaim only) lost 1R and is recorded invalid (D, entered_before_confirmation); T-0015 (no CH
   known from the start, with the unmitigated demand, its FVG and the inducement) was graded A. The bot's default: require
-  the HTF CH. With T-0004 (a 5m CH the 30m never confirmed), the second loss entered without a confirmed CH on the
+  the HTF CH, except a key-level flip (key-level-sr): "yes, the bot can take key level flips without CH" (2026-11-29). With T-0004 (a 5m CH the 30m never confirmed), the second loss entered without a confirmed CH on the
   confirming timeframe: n=2, under the recurring threshold of 3. Status: rule (stated).
 - **A sweep is not a signal; the reversal after it is.** "Just because a level gets swept doesn't mean anything. For
   example when equal lows get swept and price fails to reverse (has no power) it can be a continuation to the downside
@@ -296,6 +301,7 @@ _None._
 ## Change log
 | Date | Change | Evidence |
 |---|---|---|
+| 2026-11-29 | The trader's answers. supply-demand-structure v1.36 (CHG-037) and key-level-sr v1.8 (CHG-008), trader rules: re-entry once, 2/2 losses end the day; no maximum holding time; the bot may take key-level flips without a CH; the continuation 1H CH confirmed; the sweep has no candle count, only recency; equal levels need not be that close; 'X' marks swept liquidity (T-0018, T-0020 updated). Asked: T-0014's 'not equal' highs at 0.56% against 'doesn't have to be that close', closes or wicks; the scope of the 2/2 stop | trader's answers |
 | 2026-11-24 | The trader's standing request, "keep an eye to make questions so you understand clearly and make the bot work perfectly", written into CLAUDE.md. supply-demand-structure v1.35 (CHG-036): four questions on the agent's inferred readings (continuation CH, equal-level detector, reclaim timing, the chart 'X'); three bot questions in automation.yaml (strategy choice, re-entry, time in trade). Readiness stage 1 back to 3/5 until answered | trader's request |
 | 2026-11-24 | T-0020 BTCUSDC long +5.06R (Hyperliquid; key-level-sr: after a parabolic drop through the failed green demand, the red key level flipped and was retested from above; target in the latest supply; no CH; grade A; GOOD OUTCOME / GOOD PROCESS; mistake stop_inside_zone, named by the trader). key-level-sr v1.7 (CHG-007, clarification): the first day/swing example; the stop below the zone the level sits in; no CH required, its absence the risk; T-0003 retagged. New mistake tag stop_inside_zone. T-0020's risk: 1% (answered 2026-11-29) | T-0020 charts (1h, 4h, July 4h); trader's review |
 | 2026-11-14 | T-0019 SEIUSDC short +7.76R (Hyperliquid; both 4H liquidity levels swept on Oct 28, a new 1H supply from the sweep candle, a bearish engulfing 1H CH, the retest; target the IDM demand; against the bullish daily, with the bearish 4H; grade S; GOOD OUTCOME / GOOD PROCESS). supply-demand-structure v1.34 (CHG-035, clarification): the continuation entry at a zone the sweep created, the IDM as the first target, the engulfing CH trigger; the agent's bot reading of the HTF CH in a continuation (the 4H's latest CH in the trade's direction, the entry's CH on the 1H). New tag engulfing; idm an alias of inducement | T-0019 charts (1D, 4h, 1h); trader's review |

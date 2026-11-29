@@ -22,7 +22,7 @@ regime: [bullish]             # trader: "bias is bullish on 1D"; a continuation 
 
 strategy:
   id: supply-demand-structure
-  version: "1.35"             # recorded at v1.33; retagged through CHG-036 (clarifications)
+  version: "1.36"             # recorded at v1.33; retagged through CHG-037
   experiment: null
   variant: null
 
